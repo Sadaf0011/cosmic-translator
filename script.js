@@ -1,12 +1,3 @@
-// ======================================================
-// COSMIC TRANSLATOR — COMPLETE SCRIPT.JS
-// ======================================================
-
-
-// ------------------------------------------------------
-// 1. GET ALL HTML ELEMENTS
-// ------------------------------------------------------
-
 const sourceLanguage =
     document.getElementById("sourceLanguage");
 
@@ -44,33 +35,16 @@ const cursorGlow =
     document.querySelector(".cursor-glow");
 
 
-// ------------------------------------------------------
-// 2. GEMINI API SETTINGS
-// ------------------------------------------------------
-
-// IMPORTANT:
-// Delete the key you shared earlier.
-// Create a NEW Gemini API key.
-// Paste the complete new key between the quotation marks.
-//
-// Do not include dots such as "...".
-// Do not add spaces before or after the key.
-// Do not share the new key with anyone.
 
 const GEMINI_API_KEY = "const GEMINI_API_KEY = "PASTE_YOUR_API_KEY_HERE";";
 
-
-// The script will try these models one by one.
-// This helps if one model is unavailable for your project.
 
 const GEMINI_MODELS = [
     "gemini-3-flash-preview"
 ];
 
 
-// ------------------------------------------------------
-// 3. CHECK THAT ALL REQUIRED ELEMENTS EXIST
-// ------------------------------------------------------
+
 
 const requiredElements = {
     sourceLanguage,
@@ -94,10 +68,6 @@ for (const [name, element] of Object.entries(requiredElements)) {
 }
 
 
-// ------------------------------------------------------
-// 4. CHARACTER COUNTER
-// ------------------------------------------------------
-
 sourceText.addEventListener("input", () => {
     const currentLength =
         sourceText.value.length;
@@ -107,19 +77,12 @@ sourceText.addEventListener("input", () => {
 });
 
 
-// ------------------------------------------------------
-// 5. TRANSLATE BUTTON
-// ------------------------------------------------------
-
 translateButton.addEventListener(
     "click",
     translateText
 );
 
 
-// ------------------------------------------------------
-// 6. COMPLETE TRANSLATION FUNCTION
-// ------------------------------------------------------
 
 async function translateText() {
     const text =
@@ -143,7 +106,6 @@ async function translateText() {
 
     clearStatus();
 
-    // Check input
     if (!text) {
         showStatus(
             "Please enter some text.",
@@ -153,8 +115,6 @@ async function translateText() {
         sourceText.focus();
         return;
     }
-
-    // Check API key
     if (!GEMINI_API_KEY) {
     showStatus(
         "Please paste your Gemini API key in script.js.",
@@ -163,7 +123,7 @@ async function translateText() {
 
     return;
 }
-    // Check whether the full key was copied
+
     if (
         GEMINI_API_KEY.includes("...") ||
         GEMINI_API_KEY.length < 30
@@ -176,7 +136,7 @@ async function translateText() {
         return;
     }
 
-    // Same language
+
     if (sourceCode === targetCode) {
         translatedText.value = text;
 
@@ -200,7 +160,6 @@ async function translateText() {
     let translatedResult = "";
     let finalError = null;
 
-    // Try the available models one by one
     for (const model of GEMINI_MODELS) {
         try {
             console.log(
@@ -231,7 +190,6 @@ async function translateText() {
 
             finalError = error;
 
-            // Do not try another model when the key itself is invalid
             if (
                 error.message
                     .toLowerCase()
@@ -268,11 +226,6 @@ async function translateText() {
 
     setLoadingState(false);
 }
-
-
-// ------------------------------------------------------
-// 7. SEND REQUEST TO GEMINI
-// ------------------------------------------------------
 
 async function requestGeminiTranslation({
     model,
@@ -378,10 +331,6 @@ ${text}
 }
 
 
-// ------------------------------------------------------
-// 8. CLEAN GEMINI OUTPUT
-// ------------------------------------------------------
-
 function cleanTranslation(result) {
     let cleaned =
         result.trim();
@@ -397,7 +346,7 @@ function cleanTranslation(result) {
         ""
     );
 
-    // Remove surrounding quotation marks
+
     if (
         cleaned.startsWith('"') &&
         cleaned.endsWith('"')
@@ -409,10 +358,6 @@ function cleanTranslation(result) {
     return cleaned.trim();
 }
 
-
-// ------------------------------------------------------
-// 9. FRIENDLY ERROR MESSAGES
-// ------------------------------------------------------
 
 function createFriendlyErrorMessage(error) {
     if (!error) {
@@ -496,9 +441,6 @@ function createFriendlyErrorMessage(error) {
 }
 
 
-// ------------------------------------------------------
-// 10. BUTTON LOADING STATE
-// ------------------------------------------------------
 
 function setLoadingState(isLoading) {
     translateButton.disabled =
@@ -528,10 +470,6 @@ function setTranslateButtonText(message) {
 }
 
 
-// ------------------------------------------------------
-// 11. STATUS MESSAGE
-// ------------------------------------------------------
-
 function showStatus(message, type) {
     statusMessage.textContent =
         message;
@@ -547,10 +485,6 @@ function clearStatus() {
     delete statusMessage.dataset.status;
 }
 
-
-// ------------------------------------------------------
-// 12. LANGUAGE SWAP
-// ------------------------------------------------------
 
 swapButton.addEventListener(
     "click",
@@ -600,11 +534,6 @@ swapButton.addEventListener(
     }
 );
 
-
-// ------------------------------------------------------
-// 13. CHANGE TEXT DIRECTION FOR ARABIC AND URDU
-// ------------------------------------------------------
-
 sourceLanguage.addEventListener(
     "change",
     () => {
@@ -650,10 +579,6 @@ function applyTextDirection(
 }
 
 
-// ------------------------------------------------------
-// 14. COPY TRANSLATION
-// ------------------------------------------------------
-
 copyButton.addEventListener(
     "click",
     async () => {
@@ -683,8 +608,6 @@ copyButton.addEventListener(
                 "Clipboard error:",
                 error
             );
-
-            // Fallback for browsers where Clipboard API fails
             translatedText.select();
 
             document.execCommand("copy");
@@ -697,10 +620,6 @@ copyButton.addEventListener(
     }
 );
 
-
-// ------------------------------------------------------
-// 15. CLEAR BUTTON
-// ------------------------------------------------------
 
 clearButton.addEventListener(
     "click",
@@ -718,10 +637,6 @@ clearButton.addEventListener(
 );
 
 
-// ------------------------------------------------------
-// 16. CTRL + ENTER TO TRANSLATE
-// ------------------------------------------------------
-
 sourceText.addEventListener(
     "keydown",
     event => {
@@ -736,10 +651,6 @@ sourceText.addEventListener(
     }
 );
 
-
-// ------------------------------------------------------
-// 17. 3D CARD MOVEMENT
-// ------------------------------------------------------
 
 if (translatorCard) {
     translatorCard.addEventListener(
@@ -789,11 +700,6 @@ if (translatorCard) {
     );
 }
 
-
-// ------------------------------------------------------
-// 18. CURSOR GLOW
-// ------------------------------------------------------
-
 if (cursorGlow) {
     document.addEventListener(
         "mousemove",
@@ -807,10 +713,6 @@ if (cursorGlow) {
     );
 }
 
-
-// ------------------------------------------------------
-// 19. INITIAL PAGE SETTINGS
-// ------------------------------------------------------
 
 window.addEventListener(
     "DOMContentLoaded",
